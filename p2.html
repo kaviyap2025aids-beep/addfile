@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Anna University</title>
+</head>
+
+<body style="background-color:pink; text-align:center;">
+
+  <h1>ANNA UNIVERSITY</h1>
+
+  <input type="text" id="college" placeholder="Enter College Name">
+  <button onclick="uni()">Check</button>
+
+  <div id="result"></div>
+
+  <script>
+    function uni() {
+      let colleges = {
+        "gct": ["CSE", "IT", "ECE", "MECH"],
+        "cit": ["CSE", "IT", "ECE", "MECH"],
+        "sri eshwar college of engineering": ["CSE", "AI&DS", "AIML"],
+        "sri krishna college of engineering": ["CSE", "AI&DS", "AIML"]
+      };
+
+      let name = document.getElementById("college").value.toLowerCase();
+      let result = document.getElementById("result");
+
+      if (colleges[name]) {
+        result.innerHTML = "<h3>Courses:</h3>" + colleges[name].join(", ");
+      } else {
+        result.innerHTML = "College not found";
+      }
+    }
+  </script>
+
+</body>
+</html>
